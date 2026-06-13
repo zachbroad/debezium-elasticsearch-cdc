@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Catalog — Postgres → Elasticsearch CDC demo</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/htmx.org@2.0.3/dist/htmx.min.js"></script>
+  <style>
+    .inline-form { display: inline; }
+    .inline-form input[type=text] { width: auto; display: inline-block; margin: 0; }
+    td form { margin: 0; }
+  </style>
+</head>
+<body>
+<main class="container">
+  <nav>
+    <ul><li><strong>Catalog CDC Demo</strong></li></ul>
+    <ul>
+      <li><a href="/products">Products</a></li>
+      <li><a href="/brands">Brands</a></li>
+      <li><a href="/categories">Categories</a></li>
+      <li><a href="/search"><b>Search (Elasticsearch)</b></a></li>
+    </ul>
+  </nav>
+  {% block content %}{% endblock %}
+</main>
+</body>
+</html>

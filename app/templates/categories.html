@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Categories <small>(Postgres)</small></h2>
+
+<form method="post" action="/categories/create" class="grid">
+  <input type="text" name="name" placeholder="New category name" required>
+  <select name="parent_id">
+    <option value="">(no parent)</option>
+    {% for c in all_categories %}<option value="{{ c.id }}">{{ c.name }}</option>{% endfor %}
+  </select>
+  <button type="submit">Create</button>
+</form>
+
+<table>
+  <thead><tr><th>Name</th><th>Parent</th><th>Products</th><th>Rename</th><th></th></tr></thead>
+  <tbody>
+  {% for c in categories %}
+    <tr>
+      <td>{{ c.name }}</td>
+      <td>{{ c.parent or '—' }}</td>
+      <td>{{ c.product_count }}</td>
+      <td>
+        <form class="inline-form" method="post" action="/categories/{{ c.id }}/rename">
+          <input type="text" name="name" value="{{ c.name }}" required>
+          <button type="submit">Rename</button>
+        </form>
+      </td>
+      <td>
+        <form class="inline-form" method="post" action="/categories/{{ c.id }}/delete">
+          <button class="secondary outline" type="submit">Delete</button>
+        </form>
+      </td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

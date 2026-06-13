@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Products <small>(Postgres)</small></h2>
+
+<details>
+  <summary role="button" class="secondary">Add product</summary>
+  <form method="post" action="/products/create">
+    <div class="grid">
+      <input type="text" name="name" placeholder="Name" required>
+      <select name="brand_id" required>
+        {% for b in brands %}<option value="{{ b.id }}">{{ b.name }}</option>{% endfor %}
+      </select>
+      <select name="category_id" required>
+        {% for c in categories %}<option value="{{ c.id }}">{{ c.name }}</option>{% endfor %}
+      </select>
+    </div>
+    <div class="grid">
+      <input type="number" step="0.01" name="price" placeholder="Price" required>
+      <input type="number" step="0.01" name="sale_price" placeholder="Sale price (optional)">
+    </div>
+    <textarea name="description" placeholder="Description"></textarea>
+    <button type="submit">Create</button>
+  </form>
+</details>
+
+<table>
+  <thead><tr><th>Name</th><th>Brand</th><th>Category</th><th>Price</th><th>Reviews</th><th></th></tr></thead>
+  <tbody>
+  {% for p in products %}
+    <tr>
+      <td><a href="/products/{{ p.id }}">{{ p.name }}</a></td>
+      <td>{{ p.brand }}</td>
+      <td>{{ p.category or '—' }}</td>
+      <td>${{ p.price }}{% if p.sale_price %} <mark>${{ p.sale_price }}</mark>{% endif %}</td>
+      <td>{{ p.review_count }}</td>
+      <td>
+        <form class="inline-form" method="post" action="/products/{{ p.id }}/delete">
+          <button class="secondary outline" type="submit">Delete</button>
+        </form>
+      </td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

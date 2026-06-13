@@ -1,0 +1,17 @@
+<p><small>{{ total }} result(s)</small></p>
+<table>
+  <thead><tr><th>Name</th><th>Brand</th><th>Category</th><th>Price</th><th>Rating</th></tr></thead>
+  <tbody>
+  {% for h in hits %}
+    <tr>
+      <td><a href="/products/{{ h.id }}">{{ h.name }}</a>{% if h.on_sale %} <mark>sale</mark>{% endif %}</td>
+      <td>{{ h.brand_name }}</td>
+      <td>{{ h.category_path or '—' }}</td>
+      <td>${{ '%.2f' | format(h.sale_price if h.on_sale else h.price) }}</td>
+      <td>{% if h.review_count %}{{ h.avg_rating }} ★ ({{ h.review_count }}){% else %}—{% endif %}</td>
+    </tr>
+  {% else %}
+    <tr><td colspan="5">No results{% if q %} for “{{ q }}”{% endif %}.</td></tr>
+  {% endfor %}
+  </tbody>
+</table>

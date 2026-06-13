@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Brands <small>(Postgres)</small></h2>
+<p>Rename a brand, then watch every one of its products update on the <a href="/search">search page</a>.</p>
+
+<form method="post" action="/brands/create" class="grid">
+  <input type="text" name="name" placeholder="New brand name" required>
+  <button type="submit">Create</button>
+</form>
+
+<table>
+  <thead><tr><th>Name</th><th>Products</th><th>Rename</th><th></th></tr></thead>
+  <tbody>
+  {% for b in brands %}
+    <tr>
+      <td>{{ b.name }}</td>
+      <td>{{ b.product_count }}</td>
+      <td>
+        <form class="inline-form" method="post" action="/brands/{{ b.id }}/rename">
+          <input type="text" name="name" value="{{ b.name }}" required>
+          <button type="submit">Rename</button>
+        </form>
+      </td>
+      <td>
+        <form class="inline-form" method="post" action="/brands/{{ b.id }}/delete">
+          <button class="secondary outline" type="submit">Delete</button>
+        </form>
+      </td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

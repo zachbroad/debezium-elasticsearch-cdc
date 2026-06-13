@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Search <small>(Elasticsearch)</small></h2>
+<p>This page queries Elasticsearch only. Results below auto-refresh every 2 seconds — change data in another tab and watch it sync.</p>
+
+<form method="get" action="/search">
+  <input type="search" name="q" value="{{ q }}" placeholder="Search products, brands, categories…">
+</form>
+
+<div id="results"
+     hx-get="/search?q={{ q | urlencode }}"
+     hx-trigger="every 2s"
+     hx-swap="innerHTML">
+  {% include "search_results.html" %}
+</div>
+{% endblock %}

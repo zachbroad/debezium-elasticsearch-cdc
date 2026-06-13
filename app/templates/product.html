@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>{{ p.name }}</h2>
+
+<form method="post" action="/products/{{ p.id }}/update">
+  <label>Name <input type="text" name="name" value="{{ p.name }}" required></label>
+  <div class="grid">
+    <label>Brand
+      <select name="brand_id">
+        {% for b in brands %}<option value="{{ b.id }}" {% if b.id == p.brand_id %}selected{% endif %}>{{ b.name }}</option>{% endfor %}
+      </select>
+    </label>
+    <label>Category
+      <select name="category_id">
+        {% for c in categories %}<option value="{{ c.id }}" {% if c.id == p.category_id %}selected{% endif %}>{{ c.name }}</option>{% endfor %}
+      </select>
+    </label>
+  </div>
+  <div class="grid">
+    <label>Price <input type="number" step="0.01" name="price" value="{{ p.price }}" required></label>
+    <label>Sale price <input type="number" step="0.01" name="sale_price" value="{{ p.sale_price or '' }}"></label>
+  </div>
+  <label>Description <textarea name="description">{{ p.description }}</textarea></label>
+  <button type="submit">Save</button>
+</form>
+
+<h3>Reviews</h3>
+{% for r in reviews %}
+  <article>
+    {{ '★' * r.rating }}{{ '☆' * (5 - r.rating) }} — {{ r.body }}
+    <form class="inline-form" method="post" action="/reviews/{{ r.id }}/delete">
+      <button class="secondary outline" type="submit">Delete</button>
+    </form>
+  </article>
+{% else %}
+  <p>No reviews yet.</p>
+{% endfor %}
+
+<form method="post" action="/products/{{ p.id }}/reviews">
+  <div class="grid">
+    <select name="rating" required>
+      {% for i in [5,4,3,2,1] %}<option value="{{ i }}">{{ '★' * i }}</option>{% endfor %}
+    </select>
+    <input type="text" name="body" placeholder="Review text">
+    <button type="submit">Add review</button>
+  </div>
+</form>
+{% endblock %}
